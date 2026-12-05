@@ -44,12 +44,13 @@
           <textarea id="context" rows="4" maxlength="500" placeholder="Ej.: Mi perro intenta atrapar una burbuja en el jardín. Acaba cayéndose sobre la hierba."></textarea>
           <div class="field-foot"><span>Cuanto más contexto, más a tu estilo.</span><span id="charCount">0/500</span></div>
           <div class="link-note"><span>↗</span><p><b>¿El vídeo está en TikTok o Instagram?</b><br>Importa el archivo original desde tu dispositivo. Usa enlaces o descargas únicamente cuando la plataforma y el titular de derechos lo permitan.</p></div>
-          <label class="field-label link-label" for="sourceUrl">Enlace de referencia <span>NO SE DESCARGA</span></label>
-          <input id="sourceUrl" type="url" placeholder="https://…" autocomplete="url">
+          <label class="field-label link-label" for="sourceUrl">Enlace de TikTok o Instagram <span>DESCARGA MP4</span></label>
+          <input id="sourceUrl" type="url" placeholder="https://www.tiktok.com/... o https://www.instagram.com/..." autocomplete="url">
+          <button class="copy-button" id="downloadSourceBtn" type="button" style="margin-top:9px;width:100%;padding:10px">↓ Descargar vídeo MP4</button>
         </div>
 
         <div class="output-column">
-          <div class="step-two"><p class="eyebrow">02 — DALE VOZ</p><h2>Elige el tono</h2><p>Generaremos propuestas basadas en tu descripción y el nombre del archivo. El vídeo se procesa localmente y no se sube.</p></div>
+          <div class="step-two"><p class="eyebrow">02 — DALE VOZ</p><h2>Elige el tono</h2><p>La IA analizará el vídeo completo, incluyendo imagen y audio, para crear tres propuestas en el tono elegido.</p></div>
           <div class="tone-grid" role="group" aria-label="Seleccionar tono">
             <button class="tone-card selected" data-tone="humor" type="button"><span>😄</span><b>Humorístico</b><small>Ligero y divertido</small></button>
             <button class="tone-card" data-tone="ironico" type="button"><span>😏</span><b>Irónico</b><small>Con un giro ingenioso</small></button>
@@ -57,7 +58,7 @@
             <button class="tone-card" data-tone="serio" type="button"><span>🎬</span><b>Serio</b><small>Claro y evocador</small></button>
           </div>
           <button class="generate-button" id="generateBtn" type="button"><span>✦</span> Generar ideas <span class="button-arrow">→</span></button>
-          <p class="privacy-note">🔒 Tus vídeos no salen de este dispositivo.</p>
+          <p class="privacy-note">🔒 El vídeo se procesa temporalmente y se elimina al terminar.</p>
         </div>
       </div>
     </section>
@@ -65,7 +66,7 @@
     <section class="results" id="results" hidden aria-live="polite">
       <div class="section-heading"><div><p class="eyebrow">TUS PROPUESTAS</p><h2>Elige tu favorita</h2></div><button class="refresh-button" id="regenerateBtn" type="button">↻ Otra ronda</button></div>
       <div class="result-list" id="resultList"></div>
-      <p class="disclaimer">Estas propuestas se generan en tu navegador a partir del contexto que escribas; no hay análisis visual automático del contenido del vídeo en esta versión.</p>
+      <p class="disclaimer">Las propuestas se generan mediante análisis visual y de audio con Gemini. Utiliza únicamente vídeos que tengas derecho a descargar y procesar.</p>
     </section>
 
     <section class="how-it-works"><div><p class="eyebrow">HECHO PARA CREAR</p><h2>Simple, rápido y tuyo.</h2></div><div class="feature"><span>01</span><p><b>Importa con permiso</b><br>Usa tus vídeos o contenido autorizado.</p></div><div class="feature"><span>02</span><p><b>Añade contexto</b><br>Cuéntanos qué sucede para afinar el resultado.</p></div><div class="feature"><span>03</span><p><b>Publica a tu manera</b><br>Copia, adapta y comparte.</p></div></section>
