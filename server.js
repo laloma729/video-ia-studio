@@ -127,7 +127,7 @@ async function analyze(file, tone, context) {
         generationConfig: { temperature: 0.85, responseMimeType: 'application/json' }
       })
     });
-    const output = (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || []).map(p => p.text || '').join('\n').replace(/^\s*\`\`\`(?:json)?/i, '').replace(/\`\`\`\s*$/, '').trim();
+    const output = (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || []).map(p => p.text || '').join('\n').trim();
     let parsed;
     try { parsed = JSON.parse(output); } catch { throw new Error('La respuesta de Gemini no tenía el formato esperado.'); }
     if (!Array.isArray(parsed.proposals) || parsed.proposals.length !== 3 || parsed.proposals.some(p => !p || typeof p.text !== 'string' || !p.text.trim())) {
