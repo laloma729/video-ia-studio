@@ -9,6 +9,7 @@ const toast=document.querySelector('#toast');
 const sourceUrl=document.querySelector('#sourceUrl');
 const generateBtn=document.querySelector('#generateBtn');
 const downloadBtn=document.querySelector('#downloadSourceBtn');
+const audioBtn=document.querySelector('#downloadAudioBtn');
 let selectedTone='humor';
 let currentFile=null;
 let objectUrl=null;
@@ -86,6 +87,19 @@ downloadBtn.addEventListener('click',async()=>{
     showToast('Descarga preparada. Si no comienza, vuelve a tocar el botón.');
   }catch(error){showToast(error.message||'No se pudo descargar el vídeo.');}
   finally{setBusy(downloadBtn,false);}
+});
+audioBtn.addEventListener('click',async()=>{
+  if(!currentFile&&!sourceUrl.value.trim()){showToast('Importa un vídeo o pega un enlace primero.');return;}
+  const form=new FormData();
+  if(currentFile)form.append('video',currentFile,currentFile.name);
+  else form.append('sourceUrl',sourceUrl.value.trim());
+  setBusy(audioBtn,true,'Extrayendo audio MP3…');
+  try{
+    const data=await responseData(await fetch('/api/extract-audio',{method:'POST',body:form}));
+    const link=document.createElement('a');link.href=data.url;link.download=data.name||'audio-extraido.mp3';document.body.append(link);link.click();link.remove();
+    showToast('¡Audio MP3 preparado para descargar!');
+  }catch(error){showToast(error.message||'No se pudo extraer el audio.');}
+  finally{setBusy(audioBtn,false);}
 });
 sourceUrl.addEventListener('change',()=>{
   if(!sourceUrl.value)return;
