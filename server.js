@@ -156,6 +156,27 @@ app.post('/api/download-source', async (req, res, next) => {
     next(error);
   }
 });
+app.post('/api/extract-audio', upload.single('video'), async (req, res, next) => {
+  let dir = null;
+  try {
+    dir = await fs.mkdtemp(path.join(TMP_ROOT, 'audio-'));
+    let input = req.file && req.file.path;
+    if (!input && req.body && req.body.sourceUrl) input = await downloadPlatform(req.body.sourceUrl, dir);
+    if (!input) throw new Error('Selecciona un vídeo o pega un enlace de TikTok/Instagram.');
+    const output = path.join(dir, 'audio.mp3');
+    await run('ffmpeg', ['-nostdin', '-y', '-i', input, '-vn', '-codec:a', 'libmp3lame', '-q:a', '2', '-map_metadata', '-1', output]);
+    const stat = await fs.stat(output);
+    if (!stat.size) throw new Error('El vídeo no contiene una pista de audio que se pueda extraer.');
+    if (req.file) await unlink(req.file.path);
+    const result = rememberDownload(output, 'audio-extraido.mp3', dir);
+    dir = null;
+    res.json(result);
+  } catch (error) {
+    if (req.file && req.file.path) await unlink(req.file.path);
+    if (dir) await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
+    next(error);
+  }
+});
 app.post('/api/analyze', upload.single('video'), async (req, res, next) => {
   let dir = null;
   let file = req.file && req.file.path;
