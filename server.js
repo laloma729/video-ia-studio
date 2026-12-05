@@ -120,7 +120,7 @@ async function analyze(file, tone, context) {
     uploaded = await uploadGemini(file, mime);
     const ready = await waitGemini(uploaded.name);
     const prompt = 'Mira y escucha el vídeo adjunto completo. Analiza lo que sucede visualmente y el audio real si lo hay: acciones, objetos, ambiente, expresiones, sucesos y sonidos. No inventes detalles que no puedas confirmar ni identifiques a personas. Contexto del usuario: ' + (context || 'Ninguno') + '. Tono solicitado: ' + tones[tone] + ' Devuelve exactamente tres comentarios o descripciones originales en español, distintos entre sí, con emojis y 2-4 hashtags relevantes. Devuelve únicamente JSON válido con la estructura {"proposals":[{"text":"..."},{"text":"..."},{"text":"..."}]}.';
-    const result = await gemini('/v1beta/models/gemini-2.5-flash:generateContent', {
+    const result = await gemini('/v1beta/models/gemini-3.5-flash-lite:generateContent', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ fileData: { mimeType: ready.mimeType || mime, fileUri: ready.uri } }, { text: prompt }] }],
