@@ -16,6 +16,7 @@ const downloads = new Map();
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
+app.use((req, res, next) => { if (['/server.js', '/package.json', '/Dockerfile', '/.dockerignore'].includes(req.path)) return res.sendStatus(404); next(); });
 app.use(express.static(ROOT, { extensions: ['html'] }));
 const upload = multer({
   dest: TMP_ROOT,
@@ -37,7 +38,7 @@ function run(command, args) {
 function validateSource(value) {
   let url;
   try { url = new URL(value); } catch { throw new Error('Introduce un enlace válido de TikTok o Instagram.'); }
-  const host = url.hostname.toLowerCase().replace(/^www\\./, '');
+  const host = url.hostname.toLowerCase().replace(/^www\./, '');
   const allowed = host === 'tiktok.com' || host.endsWith('.tiktok.com') || host === 'instagram.com' || host.endsWith('.instagram.com');
   if (!['http:', 'https:'].includes(url.protocol) || !allowed) throw new Error('Solo se admiten enlaces web de TikTok e Instagram.');
   return url.toString();
@@ -47,7 +48,7 @@ async function downloadPlatform(source, dir) {
   await run('yt-dlp', ['--no-playlist', '--no-warnings', '--no-progress', '--restrict-filenames',
     '--max-filesize', String(MAX_VIDEO_BYTES), '-f', 'bv*+ba/b', '--merge-output-format', 'mp4', '-o', output, validateSource(source)]);
   const names = await fs.readdir(dir);
-  const candidates = names.filter(name => /\\.(mp4|mov|webm|mkv|m4v)$/i.test(name));
+  const candidates = names.filter(name => /\.(mp4|mov|webm|mkv|m4v)$/i.test(name));
   if (!candidates.length) throw new Error('No se pudo obtener el vídeo. Puede ser privado, requerir acceso o tener la descarga bloqueada por la plataforma.');
   const file = path.join(dir, candidates[0]);
   const stat = await fs.stat(file);
@@ -125,7 +126,7 @@ async function analyze(file, tone, context) {
         generationConfig: { temperature: 0.85, responseMimeType: 'application/json' }
       })
     });
-    const output = (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || []).map(p => p.text || '').join('\\n').replace(/^\\s*\`\`\`(?:json)?/i, '').replace(/\`\`\`\\s*$/, '').trim();
+    const output = (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || []).map(p => p.text || '').join('\n').replace(/^\s*\`\`\`(?:json)?/i, '').replace(/\`\`\`\s*$/, '').trim();
     let parsed;
     try { parsed = JSON.parse(output); } catch { throw new Error('La respuesta de Gemini no tenía el formato esperado.'); }
     if (!Array.isArray(parsed.proposals) || parsed.proposals.length !== 3 || parsed.proposals.some(p => !p || typeof p.text !== 'string' || !p.text.trim())) {
