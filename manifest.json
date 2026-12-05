@@ -1,0 +1,14 @@
+{
+  "name": "Vídeo IA Studio",
+  "short_name": "Vídeo IA",
+  "description": "Crea textos para vídeos con tu propio estilo.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

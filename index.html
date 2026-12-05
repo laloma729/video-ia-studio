@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Importa vídeos que tengas derecho a usar y crea ideas de texto en varios tonos. Gratis, privado y listo para instalar.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Vídeo IA Studio</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Vídeo IA Studio, inicio"><span class="brand-mark">▶</span><span>VÍDEO <b>IA</b> STUDIO</span></a>
+    <button class="install-button" id="installBtn" hidden>＋ Instalar app</button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> TU TALLER CREATIVO, EN TU DISPOSITIVO</p>
+        <h1>Un vídeo.<br><span>Mil maneras</span> de contarlo.</h1>
+        <p class="intro">Crea descripciones y comentarios con personalidad. Importa un vídeo tuyo o que tengas permiso para usar y encuentra las palabras perfectas.</p>
+        <div class="hero-badges"><span>✦ Gratis</span><span>◉ Privado</span><span>▣ Instalable</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="play-orb">▶</div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span><span class="art-label">CREATIVIDAD<br>SIN LÍMITES</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Creador de textos para vídeos">
+      <div class="section-heading"><div><p class="eyebrow">01 — EMPIEZA AQUÍ</p><h2>Tu vídeo, tu contexto</h2></div><span class="step-chip">PASO 1 DE 2</span></div>
+      <div class="columns">
+        <div class="input-column">
+          <label class="upload-zone" id="dropZone" for="videoFile">
+            <input id="videoFile" type="file" accept="video/*" hidden>
+            <span class="upload-icon">↑</span><strong>Arrastra tu vídeo aquí</strong><span>o <u>explora tus archivos</u></span><small>MP4, MOV, WEBM y otros formatos de vídeo</small>
+          </label>
+          <div class="video-preview" id="videoPreview" hidden>
+            <video id="videoPlayer" controls playsinline></video>
+            <div class="file-info"><span id="fileName">Vídeo seleccionado</span><button class="text-button" id="removeVideo" type="button">Quitar</button></div>
+          </div>
+          <div class="or-divider"><span>O CUÉNTANOS QUÉ PASA</span></div>
+          <label class="field-label" for="context">Describe la escena o añade detalles <span>OPCIONAL, PERO AYUDA</span></label>
+          <textarea id="context" rows="4" maxlength="500" placeholder="Ej.: Mi perro intenta atrapar una burbuja en el jardín. Acaba cayéndose sobre la hierba."></textarea>
+          <div class="field-foot"><span>Cuanto más contexto, más a tu estilo.</span><span id="charCount">0/500</span></div>
+          <div class="link-note"><span>↗</span><p><b>¿El vídeo está en TikTok o Instagram?</b><br>Importa el archivo original desde tu dispositivo. Usa enlaces o descargas únicamente cuando la plataforma y el titular de derechos lo permitan.</p></div>
+          <label class="field-label link-label" for="sourceUrl">Enlace de referencia <span>NO SE DESCARGA</span></label>
+          <input id="sourceUrl" type="url" placeholder="https://…" autocomplete="url">
+        </div>
+
+        <div class="output-column">
+          <div class="step-two"><p class="eyebrow">02 — DALE VOZ</p><h2>Elige el tono</h2><p>Generaremos propuestas basadas en tu descripción y el nombre del archivo. El vídeo se procesa localmente y no se sube.</p></div>
+          <div class="tone-grid" role="group" aria-label="Seleccionar tono">
+            <button class="tone-card selected" data-tone="humor" type="button"><span>😄</span><b>Humorístico</b><small>Ligero y divertido</small></button>
+            <button class="tone-card" data-tone="ironico" type="button"><span>😏</span><b>Irónico</b><small>Con un giro ingenioso</small></button>
+            <button class="tone-card" data-tone="sarcastico" type="button"><span>🙃</span><b>Sarcástico</b><small>Picante, sin pasarse</small></button>
+            <button class="tone-card" data-tone="serio" type="button"><span>🎬</span><b>Serio</b><small>Claro y evocador</small></button>
+          </div>
+          <button class="generate-button" id="generateBtn" type="button"><span>✦</span> Generar ideas <span class="button-arrow">→</span></button>
+          <p class="privacy-note">🔒 Tus vídeos no salen de este dispositivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden aria-live="polite">
+      <div class="section-heading"><div><p class="eyebrow">TUS PROPUESTAS</p><h2>Elige tu favorita</h2></div><button class="refresh-button" id="regenerateBtn" type="button">↻ Otra ronda</button></div>
+      <div class="result-list" id="resultList"></div>
+      <p class="disclaimer">Estas propuestas se generan en tu navegador a partir del contexto que escribas; no hay análisis visual automático del contenido del vídeo en esta versión.</p>
+    </section>
+
+    <section class="how-it-works"><div><p class="eyebrow">HECHO PARA CREAR</p><h2>Simple, rápido y tuyo.</h2></div><div class="feature"><span>01</span><p><b>Importa con permiso</b><br>Usa tus vídeos o contenido autorizado.</p></div><div class="feature"><span>02</span><p><b>Añade contexto</b><br>Cuéntanos qué sucede para afinar el resultado.</p></div><div class="feature"><span>03</span><p><b>Publica a tu manera</b><br>Copia, adapta y comparte.</p></div></section>
+  </main>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">▶</span><span>VÍDEO <b>IA</b> STUDIO</span></a><span>Creado para dar vida a tus ideas. ✦</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
