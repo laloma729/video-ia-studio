@@ -1,29 +1,37 @@
 # Vídeo IA Studio
 
-Aplicación web progresiva (PWA) en español para importar un vídeo propio o autorizado y generar propuestas de descripciones y comentarios en tono humorístico, irónico, sarcástico o serio.
+Aplicación PWA en español con backend Docker para Render. Conserva la interfaz original y conecta la importación de vídeos, la descarga de enlaces compatibles y el análisis audiovisual con Gemini 2.5 Flash.
 
-## Ejecutar
+## Funciones reales
 
-Sirve los archivos con cualquier servidor estático local. Por ejemplo:
+- Importación de vídeos locales de hasta 250 MB.
+- Descarga de vídeos públicos/compatibles de TikTok e Instagram mediante yt-dlp, cuando la plataforma permita obtenerlos sin autenticación adicional.
+- Descarga MP4 al dispositivo mediante un enlace temporal de un solo uso.
+- Subida temporal del vídeo a Gemini Files API y análisis visual y de audio con `gemini-2.5-flash`.
+- Tres propuestas en español para los tonos humorístico, irónico, sarcástico y serio.
+- Eliminación del archivo remoto de Gemini al terminar y limpieza de los archivos temporales del servidor.
+- PWA adaptable a móvil y escritorio.
+
+## Despliegue en Render
+
+El servicio debe ser un **Web Service con runtime Docker**, no un Static Site. El Dockerfile instala Node.js, Python, yt-dlp y ffmpeg.
+
+1. Abre el servicio en Render: https://dashboard.render.com/web/srv-dc9mlf17lnhs73938img
+2. En **Environment**, añade la variable `GEMINI_API_KEY` con tu clave de Google AI Studio. No la pongas en GitHub ni en el frontend.
+3. Guarda los cambios y espera al nuevo deploy. Comprueba `https://video-ia-studio-app.onrender.com/health`; debe responder `ok: true` y `aiConfigured: true`.
+
+## Desarrollo local
+
+Requisitos: Node.js 20+, Python 3, yt-dlp y ffmpeg.
 
 ```bash
-python -m http.server 8000
+npm install
+# configura GEMINI_API_KEY en el entorno
+npm start
 ```
 
-Abre `http://localhost:8000`. El service worker y la instalación PWA necesitan un contexto seguro (HTTPS o localhost).
+## Límites y uso responsable
 
-## Funciones
+La descarga depende de que TikTok o Instagram permitan acceder al vídeo. Los vídeos privados, restringidos, con inicio de sesión obligatorio o bloqueados por la plataforma pueden fallar. yt-dlp obtiene la mejor fuente disponible; no garantiza quitar marcas de agua. Respeta las condiciones de cada plataforma, los derechos de autor y la privacidad de las personas. Utiliza únicamente contenido propio o para el que tengas autorización.
 
-- Diseño adaptable a móvil Android y ordenador.
-- Vista previa local de vídeos seleccionados o arrastrados (máximo 250 MB).
-- Generación de tres textos y hashtags por tono, con botón de copia.
-- PWA instalable y shell de la aplicación disponible sin conexión tras la primera carga.
-- Sin dependencias ni servicios externos para la funcionalidad principal.
-
-## Límites importantes
-
-Esta versión no descarga contenido de TikTok ni Instagram y no realiza análisis visual automático ni llamadas a un modelo de IA. Las propuestas se crean en el navegador usando el texto de contexto y, si no se añade contexto, el nombre del archivo. El vídeo no se sube. Los enlaces son solo de referencia. Para vídeos de plataformas, importa el archivo únicamente si la descarga está permitida por sus condiciones, los derechos aplicables y el titular del contenido. Una futura integración de IA real debe usar un proveedor autorizado, informar al usuario y proteger las credenciales en un backend; no se deben incluir claves secretas en el código del navegador.
-
-## Privacidad
-
-El vídeo se reproduce desde una URL temporal local y no se carga a ningún servidor. La aplicación no tiene backend ni analítica.
+El alojamiento gratuito de Render puede suspenderse por inactividad, y los archivos temporales no son almacenamiento permanente. Los vídeos se limitan a 250 MB para proteger la memoria y el tiempo de ejecución. La clave Gemini debe mantenerse como secreto en Render.
