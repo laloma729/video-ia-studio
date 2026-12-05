@@ -1,6 +1,7 @@
 const express = require('express');
 const multer = require('multer');
 const { spawn } = require('node:child_process');
+const { createReadStream } = require('node:fs');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
@@ -82,11 +83,11 @@ async function uploadGemini(file, mime) {
   if (!start.ok) throw new Error('No se pudo iniciar la carga del vídeo a Gemini (HTTP ' + start.status + ').');
   const uploadUrl = start.headers.get('x-goog-upload-url');
   if (!uploadUrl) throw new Error('Gemini no devolvió la URL de carga.');
-  const bytes = await fs.readFile(file);
   const finish = await fetch(uploadUrl, {
     method: 'POST',
-    headers: { 'Content-Length': String(bytes.length), 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize' },
-    body: bytes
+    headers: { 'Content-Length': String(stat.size), 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize' },
+    body: createReadStream(file),
+    duplex: 'half'
   });
   const result = await finish.json().catch(() => ({}));
   if (!finish.ok || !result.file || !result.file.name || !result.file.uri) {
